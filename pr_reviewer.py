@@ -20,7 +20,7 @@ def get_pr_diff():
     return res.text[:15000]
 
 def review_with_gemini(diff_text):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
     prompt = (
         "You are a senior software engineer and security auditor.\n"
         "Review the following GitHub Pull Request diff carefully and provide a concise, structured review in Markdown:\n\n"
@@ -52,4 +52,3 @@ if __name__ == "__main__":
     comment_body = f"### Automated AI Code Review & Security Audit\n\n{review}"
     post_comment(comment_body)
     print("Review posted successfully!")
-    
